@@ -1,0 +1,14 @@
+name: Reproduce finite checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: python3 -I -S verify.py > actual.txt && diff -u verification.txt actual.txt
