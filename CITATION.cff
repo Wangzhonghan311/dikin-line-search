@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying mathematical note."
+title: "A sharp range guarantee for Dikin ellipsoid minimization with bidirectional line search"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/Wangzhonghan311/dikin-line-search"
+preferred-citation:
+  type: article
+  title: "A sharp range guarantee for Dikin ellipsoid minimization with bidirectional line search"
+  authors:
+    - family-names: Wang
+      given-names: Zhonghan
+      orcid: "https://orcid.org/0009-0005-0318-3804"
+  year: 2026
+  url: "https://wangzhonghan311.github.io/research/dikin-line-search/"
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+    orcid: "https://orcid.org/0009-0005-0318-3804"

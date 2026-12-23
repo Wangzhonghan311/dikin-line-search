@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=0.90in,vmargin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123F5B}
+\definecolor{accent}{HTML}{006B67}
+\usepackage[colorlinks=true,allcolors=accent,pdfauthor={Zhonghan Wang},pdftitle={A sharp range guarantee for Dikin ellipsoid minimization with bidirectional line search}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\per}{per}
+\newcommand{\out}{\mathrm{out}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Quadratic minimization}}
+\fancyhead[R]{\small\color{ink}Optimization}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\parttitle}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries\color{ink}A sharp range guarantee for Dikin ellipsoid\\[3pt]minimization with bidirectional line search\par}
+\vspace{9pt}
+{\large Zhonghan Wang}\par
+\smallskip
+{\small 23 December 2026}
+\end{center}
+
+\begin{abstract}
+For a nonconstant quadratic objective on a bounded, strictly feasible region defined by two convex quadratic constraints, Zhang
+and Xia obtained a range guarantee of $3/10$ by minimizing over an
+expanded Dikin ellipsoid at the analytic center and searching in both
+directions along the resulting line. With the exact center and exact
+minimizations, the sharp guarantee is $0.300996817843661\ldots$ for
+every dimension $n\ge2$, uniformly over all choices of inner minimizer.
+A planar construction realizes the chord bound and both objective
+extrema simultaneously, with a unique inner minimizer. In each dimension
+$n\ge2$, restricting both convex constraint functions to have positive
+definite Hessians gives the same infimum without attainment. In one
+dimension the method is exact.
+\end{abstract}
+
+\parttitle{1. The algorithm and its sharp guarantee}
+Let $F\subset\R^n$ be bounded, with a strictly feasible point, and defined by
+\[
+ g_i(x)=d_i-c_i\T x-\tfrac12 x\T G_i x\ge0,\qquad
+ G_i\succeq0,\quad i=1,2 .
+\]
+Let $\bar x$ minimize $-\log g_1-\log g_2$ on the strictly feasible set and
+let $H$ be the Hessian of this barrier at $\bar x$.
+For a quadratic polynomial $q$ nonconstant on $F$, take any global minimizer
+$\hat x$ on $(x-\bar x)\T H(x-\bar x)\le3/2$.
+If $\hat x=\bar x$, return $\bar x$. Otherwise minimize $q$ on the entire
+segment $F\cap(\bar x+\R(\hat x-\bar x))$. Write $x_{\out}$ for the output
+and $q_{\min},q_{\max}$ for the extrema on $F$.
+
+Since $q$ is nonconstant on $F$, $q_{\max}-q_{\min}>0$ even if $\hat x=\bar x$.
+
+\begin{theorem}\label{th}
+Let $\tau$ be the unique zero in $(1/6,1/5)$ of
+\[
+ P(t)=648t^5-135t^4-576t^3+135t^2+112t-20 .
+\]
+For every such input and inner minimizer,
+\[
+ \rho:=\frac{q_{\max}-q(x_{\out})}{q_{\max}-q_{\min}}\ge
+ \alpha:=\frac{4-9\tau^2}{3(1+\tau-3\tau^2)(4+\tau-12\tau^2)} .
+\]
+For each $n\ge2$ equality is possible with a unique $\hat x$.
+If both $G_i\succ0$ and $n\ge2$, the infimum remains $\alpha$ but is
+not attained. For $n=1$ the algorithm is exact.
+\end{theorem}
+
+Zhang and Xia \cite[Theorem 3.2 and Corollary 3.3]{zx} obtain a sharp
+$1/4$ for the inner solution alone and at least $3/10$ after the line search.
+We use the multiplier, chord inequality and balancing argument of their
+Appendix~A. Keeping the target ratio variable yields a one-dimensional
+minimum. The key sharpness question is whether the chord and both extrema
+of the objective can occur together. Section~5 gives a single instance
+realizing all three.
+
+\newpage
+\parttitle{2. Chord geometry}
+The strict set is nonempty and bounded. At its boundary at least one slack vanishes and the other is bounded, so the barrier tends to infinity. Its Hessian is positive
+definite throughout the interior. Indeed, a null direction would annihilate
+both positive semidefinite quadratic parts and be orthogonal to both
+gradients. The slacks would then be constant on an entire line, contradicting
+boundedness. Thus the center exists and is unique.
+
+Use $y=H^{1/2}(x-\bar x)/\sqrt{3/2}$ and divide each slack by its value
+at the center. At zero the normalized slack gradients sum to zero. Write them as $-h,h$ and the negative slack Hessians as $B_i$. Each barrier term contributes $B_i+hh\T$ to the Hessian. Thus the slacks are
+$1-h\T y-y\T B_1y/2$ and $1+h\T y-y\T B_2y/2$, with
+\begin{equation}\label{geo}
+ B_1,B_2\succeq0,\qquad B_1+B_2+2hh\T=\tfrac32 I.
+\end{equation}
+The unit ball is feasible since the amount subtracted from 1 in either
+slack is at most $\tfrac34\norm y^2\pm h\T y-(h\T y)^2\le1$ there.
+Conversely, feasibility gives $|h\T y|\le1$ and $y\T(B_1+B_2)y\le4$,
+so $\norm y\le2$.
+
+\begin{lemma}\label{chord}
+On a line through zero let $u\le\ell$ be the distances to the two
+ends of the feasible segment. Then $1\le u\le\ell\le2$ and, for $v=\ell-u$,
+\begin{equation}\label{product}
+ u\ell\ge\tfrac23(1+\sqrt{1+3v^2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put the short end at $u$, the other at $-\ell$, and write $p=1/u$,
+$b=1/\ell$. The slacks are $1-\xi s-\beta_1s^2/2$ and
+$1+\xi s-\beta_2s^2/2$ with $\beta_i\ge0$ and
+$2\xi^2+\beta_1+\beta_2=3/2$. If a single slack vanishes at both
+ends it is $(1-ps)(1+bs)$, whence $3/2\ge2(p-b)^2+2pb$.
+Otherwise label the slack vanishing at $u$ first, changing the sign
+of $\xi$ if necessary. The endpoint equations give
+\begin{align*}
+ \tfrac32&=2\xi^2+2p^2+2b^2-2(p-b)\xi\\
+ &\ge 2(p^2+b^2)-\tfrac12(p-b)^2\ge2(p^2+b^2-pb),
+\end{align*}
+since $1\le p/b=\ell/u\le2$ gives $(p-b)^2\le b^2\le 4pb$.
+In both cases multiply by $(u\ell)^2$ and use $u^2+\ell^2-u\ell=u\ell+v^2$ to get
+$\tfrac32(u\ell)^2\ge2(u\ell+v^2)$, which implies \eqref{product}.
+\end{proof}
+
+\parttitle{3. Reduction for an arbitrary inner minimizer}
+Write the objective in these coordinates as
+$f(y)=f(0)+\eta\T y+y\T Sy/2$, with $S$ symmetric.
+An interior minimizer on the ball is an unconstrained minimizer by
+the first and second derivative conditions. This includes the center
+case. Otherwise write the chosen minimizer as $e$, $\norm e=1$.
+Tangential and inward derivatives give $\nabla f(e)=-\lambda e$,
+$\lambda\ge0$. For any $w$ with $e\T w\ne0$, take
+$s=-2e\T w/\norm w^2$. Then $\norm{e+sw}=1$ and
+\[
+ 0\le f(e+sw)-f(e)=\tfrac12s^2w\T(S+\lambda I)w .
+\]
+By continuity $S+\lambda I\succeq0$. If $\lambda=0$, $e$ is already a
+global unconstrained minimizer. These exact cases give $\rho=1$.
+
+\newpage
+For $\lambda>0$ replace $f$ by $Q=2(f-f(0))/\lambda$ without changing
+$\rho$. Put $M=(S+\lambda I)/\lambda$ and $z=e\T Me\ge0$. Then
+\begin{equation}\label{obj}
+ Q(y)=(y-e)\T M(y-e)-z-\norm y^2,\qquad Q(se)=(z-1)s^2-2zs .
+\end{equation}
+In particular $Q_{\min}\ge-4-z$. For any feasible value $b_0\ge0$
+at least $Q_{\out}$,
+\[
+ \rho\ge\frac{Q_{\max}-Q_{\out}}{Q_{\max}+4+z}
+ \ge\frac{b_0-Q_{\out}}{b_0+4+z}.
+\]
+The second fraction is nondecreasing in the maximum since
+$Q_{\out}\ge-4-z$. By Section~2, $se$ is feasible for $|s|\le1$. If $z\ge1/2$, choose $b_0=Q(-e)=3z-1$ and use
+$Q_{\out}\le Q(e)=-1-z$ to get $\rho\ge4z/(3+4z)\ge2/5$.
+
+For $0\le z<1/2$, set $A=z/(1-z)\in[0,1)$ and take the feasible value
+$b_0=Q(-Ae)=z^2/(1-z)$. Then $b_0-Q(se)=(1-z)(s+A)^2$.
+Use Lemma~\ref{chord} on $\R e$. For endpoints $u,-\ell$ the larger
+squared distance from $-A$ is $\max\{(u+A)^2,(\ell-A)^2\}$.
+For $\ell,-u$, $(\ell+A)^2$ dominates both terms since $A\ge0$. Consequently
+\begin{equation}\label{master}
+ \rho\ge\frac{\max\{(u+A)^2,(\ell-A)^2\}}{D(A)},\qquad
+ D(A)=\frac{b_0+4+z}{1-z}=(1+A)(4+A).
+\end{equation}
+
+\parttitle{4. Optimizing the threshold}
+Set $c=\min_{0\le v\le1} R(v)$, where
+\[
+ R(v)=\frac{\tfrac23(1+\sqrt{1+3v^2})+v^2/4}{D(v/2)} .
+\]
+We have $0<c\le R(0)=1/3$. Subtract $cD(A)$ from each squared
+distance in \eqref{master}. Use $u\ge1$, $5c\le5/3$ and $\ell>A$. For $A\ge v/2$ the first difference has derivative
+$2u-5c+2(1-c)A\ge1/3$. For $A\le v/2$ the second has derivative
+$-2(\ell-A)-c(5+2A)<0$. At $A=v/2$ the differences coincide,
+with value $u\ell+v^2/4-cD(v/2)\ge D(v/2)(R(v)-c)\ge0$.
+Thus $\rho\ge c$ without any monotonicity assumption on the ratio.
+
+The increasing substitution $v=2t/(1-3t^2)$ maps $[0,1/3]$ onto $[0,1]$.
+Here $1-3t^2\ge2/3$ and $\sqrt{1+3v^2}=(1+3t^2)/(1-3t^2)$. Thus $R(v)=(4-9t^2)/(3J(t))$, $J(t)=(1+t-3t^2)(4+t-12t^2)$,
+with derivative in $t$ equal to $P(t)/(3J(t)^2)$. For $X>0$,
+\begin{align*}
+ [3(1+X)]^5 P\bigl(\tfrac{X}{3(1+X)}\bigr)
+ &=2916X^5+12150X^4+11583X^3\\
+ &\quad-8667X^2-15228X-4860.
+\end{align*}
+Dividing the right side by $X^2$ gives a strictly increasing function
+from $-\infty$ to $+\infty$. As $P(1/6)=-13/48$ and $P(1/5)=9948/3125$,
+the minimum is at $\tau$ and $c=\alpha$. For an exact comparison,
+$10(4-9t^2)-9J(t)=4-45t+117t^2+t^3(135-324t)$.
+On $[1/6,1/5]$ this exceeds $4-45t+127t^2>0$, since
+$t(135-324t)>10$. Thus $\alpha>3/10$.
+
+\newpage
+\parttitle{5. A simultaneous equality construction}
+Fix $n\ge2$ and orthogonal unit vectors $e,e_2$. Define
+\[
+ v=\frac{2\tau}{1-3\tau^2},\qquad A=v/2,\qquad
+ z=\frac A{1+A},\qquad
+ h=\frac{3\tau}2 e-\frac{1+3\tau/2}{\sqrt3}e_2 .
+\]
+Use the two normalized slacks of Section~2 with
+$B_1=\tfrac32 I-2hh\T$, $B_2=0$, and take
+\[
+ Q(y)=z(e\T y-1)^2-z-\norm y^2 .
+\]
+Since $\norm h^2=3\tau^2+\tau+1/3<3/4$, we have $B_1\succ0$,
+so the domain is bounded. Zero is strictly feasible and has zero barrier
+gradient and barrier Hessian $\tfrac32 I$. The inner ellipsoid is exactly
+the unit ball. There $Q\ge-1-z$, with equality only at $e$.
+
+On $se$ the first slack is
+$1-\tfrac32\tau s-\tfrac34(1-3\tau^2)s^2$.
+It is positive at zero and negative at $\pm2$, since
+$-2+3\tau+9\tau^2<0$. The other slack is at least $1-3\tau>0$
+on $[-2,2]$. Thus the roots $u,-\ell$ of the first slack delimit
+the feasible segment. They satisfy
+\[
+ \ell-u=v,\qquad u\ell=\frac4{3(1-3\tau^2)}
+ =\tfrac23(1+\sqrt{1+3v^2}).
+\]
+The endpoint values agree because $A=(\ell-u)/2$. Both minimize $Q$
+on the line segment by concavity. On the entire domain,
+\[
+ Q(y)=b_0-(1-z)(e\T y+A)^2-\norm{y-(e\T y)e}^2 .
+\]
+Hence $Q_{\max}=b_0$ at $-Ae$. For $y_*=e+\sqrt3 e_2$,
+$\norm{y_*}^2=4$, $h\T y_*=-1$ and $y_*\T B_1y_*=4$.
+Both slacks vanish and $Q(y_*)=-4-z$, the global lower bound.
+It follows that $\rho=(u\ell+v^2/4)/D(v/2)=\alpha$.
+
+If $G_1,G_2\succ0$, every feasible point has $|h\T y|<1$, so the
+outer radius is strictly less than 2 by compactness. The bound on
+$Q_{\min}$ is then strict, giving $\rho>\alpha$ in the small $z$ case
+since $b_0>Q_{\out}$. To approach equality replace $(B_1,B_2)$ above
+by $(B_1-\epsilon I,\epsilon I)$ with $0<\epsilon<\lambda_{\min}(B_1)$.
+Write $g_{i,\epsilon}$ for the perturbed slacks. They equal one at zero and differ from $g_{i,0}(y)$ by $+\epsilon\norm y^2/2$ and $-\epsilon\norm y^2/2$, respectively. The barrier gradient at zero stays zero and its Hessian there stays $\tfrac32 I$ by cancellation. Since $B_2=0$, the sum $(B_1-\epsilon I)+\epsilon I=B_1+B_2=B_1$ is unchanged and positive definite by $\norm h^2<3/4$. Thus for $y\ne0$ the slacks sum to $2-y\T(B_1+B_2)y/2<2$. At strictly feasible points other than zero, AM--GM shows their product is less than its value $1$ at zero. Hence zero uniquely minimizes the negative log of the product. The unit ball, inner solution $e$ and line $\R e$ stay fixed. Both perturbed matrices are positive definite and satisfy \eqref{geo}.
+
+On the full region or its section on $\R e$, let $m_\epsilon=\min Q$. These sets are closed, contain zero and lie in the radius-two ball by Section~2, so minima exist. Along a sequence realizing $\liminf m_\epsilon$, minimizers have a subsequence converging to a feasible point of the limiting problem by continuity. Thus $\liminf m_\epsilon\ge m_0$. Fix a limiting minimizer $y_0$ and $0<r<1$. By concavity $g_{i,0}(ry_0)\ge1-r$. Since $\norm{ry_0}\le2$, both perturbed slacks there are at least $1-r-2\epsilon>0$ whenever $0<\epsilon<(1-r)/2$. Scaling preserves the line. Thus $\limsup m_\epsilon\le Q(ry_0)$ for each such $r$. Let $r\uparrow1$ to get $\limsup m_\epsilon\le m_0$. Apply this also to $-Q$ for maxima. By definition $Q_{\out,\epsilon}=\min_{F_\epsilon\cap\R e}Q$, precisely the section minimum just treated. Thus the three values in $\rho$ converge and its limiting denominator is positive, so $\rho_\epsilon\to\alpha$. In dimension one a nonzero search direction spans $\R$, giving $q(x_{\out})=q_{\min}$ and $\rho=1$. A zero direction is the interior case of Section~3.\hfill$\square$
+
+\par\smallskip\noindent{\footnotesize\textbf{Contributions.} Zhonghan Wang directed the research, set its goals and verification criteria, and takes responsibility for the paper. OpenAI Codex developed the argument, checked sources, wrote verification code and drafted the text. Google Gemini separately reviewed the anonymized proof.\par}
+\begin{thebibliography}{9}
+\small
+\bibitem{zx} T. Zhang and Y. Xia.
+Sharp Dikin ellipsoid bounds at the analytic center of convex quadratic inequalities.
+\href{https://arxiv.org/abs/2612.34341v1}{arXiv:2612.34341v1} (2026).
+\end{thebibliography}
+\end{document}
